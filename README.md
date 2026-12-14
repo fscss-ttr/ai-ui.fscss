@@ -72,13 +72,13 @@ Your application owns data, events, and model I/O. This module owns **look and s
 
 ## 2. How it works
 
-Same contract as other FSCSS modules (e.g. st-core):
+Same contract as other FSCSS modules (e.g. st-core, overlapui):
 
 1. **Import** registers `@define` helpers (nothing paints yet).
 2. **Call** the helpers you need with a CSS selector (or use defaults).
 3. **Markup** uses those class names; tokens flow through CSS variables.
 
-```fscss
+```css
 @import((*) from ai-ui)
 
 @ai-compose-copilot()          /* tokens + theme on :root */
@@ -545,7 +545,7 @@ Smoke list: `tests/smoke.fscss`.
 | **FSCSS runtime** | `fscss@1.2.6` CDN + `@import` |
 | **FSCSS CLI** | `fscss in.fscss out.css` |
 | **st-core@v2** | Charts beside AI chrome (separate prefixes) |
-| **IDE** | `libon ai-ui` / `liboff ai-ui` via `xfcmds/` |
+| **IDE / Xfcmd CLI** | `libon ai-ui` / `liboff ai-ui` via `xfcmds/` |
 
 ---
 
