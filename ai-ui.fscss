@@ -367,7 +367,6 @@
   box-shadow: 0 0 0 3px var(--ai-ring);
 }
 `}
-
 @define ai-prompt-send(sel:.ai-prompt-send){`
 @use(sel){
   flex-shrink: 0;
@@ -380,10 +379,14 @@
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background var(--ai-duration) var(--ai-ease), transform 100ms ease;
+  transition: background var(--ai-duration) var(--ai-ease), transform 100ms ease, box-shadow var(--ai-duration) var(--ai-ease);
 }
 @use(sel):hover {
   background: var(--ai-accent-2);
+}
+@use(sel):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ai-ring);
 }
 @use(sel):active {
   transform: scale(0.96);
@@ -705,3 +708,17 @@
   @ai-root(@use(root))
   @ai-theme-dashboard(@use(root))
 `}
+/* ---------- Accessibility: reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ai-message {
+    animation: none !important;
+  }
+  .ai-stream::after {
+    animation: none !important;
+    opacity: 1;
+  }
+  .ai-thinking .ai-dot {
+    animation: none !important;
+    opacity: 0.7;
+  }
+}
